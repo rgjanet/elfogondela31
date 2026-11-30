@@ -1,0 +1,32 @@
+hero:
+  image: ""
+  tagline: Comida de casa para tus mesas más importantes
+  button_label: Haz tu pedido de Navidad
+  button_url: "#pedidos"
+sections:
+  - type: image_text
+    anchor: pedidos
+    heading: Pedidos para las fechas que importan
+    show_mark: true
+    text: Navidad, Día de las Madres y toda ocasión especial. Escoge tus platos en línea, elige el día de recogido y paga con tarjeta. Pedidos hasta el [FECHA LÍMITE].
+    button_label: Ver el menú de Navidad
+    button_url: "#"
+    image: ""
+    image_alt: ""
+    image_side: right
+  - type: color_band
+    anchor: catering
+    eyebrow: Por qué pedir con nosotros
+    heading: Tu mesa lista, sin complicaciones
+    text: Desde una bandeja para la familia hasta catering para tu evento.
+    dark_text: false
+    items:
+      - icon: checklist
+        title: Escoge lo que quieres
+        text: Platos, tamaños y extras en una sola pantalla de pago.
+      - icon: card
+        title: Paga en línea
+        text: Pago seguro con tarjeta, sin llamadas ni mensajes de ida y vuelta.
+      - icon: calendar
+        title: Recoge en tu fecha
+        text: Elige el día de recogido y tu pedido te espera listo.

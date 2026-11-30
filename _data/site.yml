@@ -1,0 +1,18 @@
+name: El Fogón de la 31
+description: Comidas criollas desde 2009. Pedidos en línea para Navidad, Día de las Madres y ocasiones especiales.
+logo_light: /assets/img/logo-blanco.png
+logo_dark: /assets/img/logo-negro.png
+wordmark: El Fogón de la 31
+wordmark_size: small
+heading_font: DM Serif Display
+colors:
+  forest: "#2E4A3B"
+  cream: "#F6EFE4"
+  ink: "#1D2B22"
+  accent: "#B2432C"
+nav_left:
+  - label: Pedidos
+    url: "#pedidos"
+  - label: Catering
+    url: "#catering"
+nav_right: []

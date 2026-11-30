@@ -1,0 +1,194 @@
+backend:
+  name: github
+  repo: USUARIO/REPOSITORIO # <- cámbialo por el repositorio real, por ejemplo prima/restaurante
+
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+collections:
+  - name: sitio
+    label: Mi sitio
+    files:
+      # ─────────────── PÁGINA PRINCIPAL ───────────────
+      - name: pagina
+        label: Página principal
+        file: _data/home.yml
+        fields:
+          - label: Portada
+            name: hero
+            widget: object
+            fields:
+              - { label: Imagen de portada, name: image, widget: image, required: false, hint: "Si no subes una imagen, se muestra un fondo de relleno." }
+              - { label: Frase principal, name: tagline, widget: string }
+              - { label: Texto del botón, name: button_label, widget: string, required: false }
+              - { label: Enlace del botón, name: button_url, widget: string, required: false, hint: "Un enlace de pago de Stripe, una dirección web o un ancla como #pedidos." }
+
+          - label: Secciones
+            name: sections
+            widget: list
+            hint: "Añade, quita y reordena secciones. Arrástralas para cambiar el orden."
+            summary: "{{fields.heading}}"
+            types:
+              # --- Texto con imagen ---
+              - label: Texto con imagen
+                name: image_text
+                widget: object
+                summary: "{{fields.heading}}"
+                fields:
+                  - { label: Nombre para enlaces, name: anchor, widget: string, required: false, hint: "Una palabra sin espacios, por ejemplo pedidos. Sirve para enlazar a esta sección con #pedidos." }
+                  - { label: Título, name: heading, widget: string, required: false }
+                  - { label: Mostrar el símbolo decorativo, name: show_mark, widget: boolean, default: true }
+                  - { label: Texto, name: text, widget: markdown, required: false }
+                  - { label: Texto del botón, name: button_label, widget: string, required: false }
+                  - { label: Enlace del botón, name: button_url, widget: string, required: false }
+                  - { label: Imagen, name: image, widget: image, required: false }
+                  - { label: Descripción de la imagen, name: image_alt, widget: string, required: false }
+                  - label: Lado de la imagen
+                    name: image_side
+                    widget: select
+                    default: right
+                    options:
+                      - { label: Derecha, value: right }
+                      - { label: Izquierda, value: left }
+
+              # --- Bloque de color con puntos ---
+              - label: Bloque de color con puntos
+                name: color_band
+                widget: object
+                summary: "{{fields.heading}}"
+                fields:
+                  - { label: Nombre para enlaces, name: anchor, widget: string, required: false, hint: "Una palabra sin espacios, por ejemplo catering." }
+                  - { label: Texto pequeño superior, name: eyebrow, widget: string, required: false }
+                  - { label: Título, name: heading, widget: string, required: false }
+                  - { label: Texto, name: text, widget: markdown, required: false }
+                  - { label: Color de fondo, name: color, widget: color, required: false, hint: "Si lo dejas vacío usa el color de acento de Ajustes generales." }
+                  - { label: Usar texto oscuro, name: dark_text, widget: boolean, default: false, hint: "Actívalo si el fondo es claro." }
+                  - label: Puntos
+                    name: items
+                    widget: list
+                    summary: "{{fields.title}}"
+                    fields:
+                      - label: Icono
+                        name: icon
+                        widget: select
+                        default: checklist
+                        options:
+                          - { label: Lista, value: checklist }
+                          - { label: Tarjeta, value: card }
+                          - { label: Calendario, value: calendar }
+                          - { label: Bolsa, value: bag }
+                          - { label: Corazón, value: heart }
+                          - { label: Reloj, value: clock }
+                      - { label: Título, name: title, widget: string }
+                      - { label: Texto, name: text, widget: text }
+
+              # --- Galería ---
+              - label: Galería de fotos
+                name: gallery
+                widget: object
+                summary: "{{fields.heading}}"
+                fields:
+                  - { label: Nombre para enlaces, name: anchor, widget: string, required: false }
+                  - { label: Título, name: heading, widget: string, required: false }
+                  - label: Columnas
+                    name: columns
+                    widget: select
+                    default: "3"
+                    options: ["2", "3", "4"]
+                  - { label: Fotos, name: images, widget: image, multiple: true, hint: "Selecciona o arrastra varias fotos a la vez." }
+
+              # --- Video ---
+              - label: Video
+                name: video
+                widget: object
+                summary: "{{fields.heading}}"
+                fields:
+                  - { label: Nombre para enlaces, name: anchor, widget: string, required: false }
+                  - { label: Título, name: heading, widget: string, required: false }
+                  - { label: Enlace de YouTube o Vimeo, name: url, widget: string, required: false, hint: "Pega el enlace. Es la mejor opción para videos largos o pesados." }
+                  - { label: O sube un archivo de video, name: file, widget: file, accept: "video/*", required: false, hint: "Si subes un archivo, se usa en lugar del enlace. GitHub no acepta archivos de más de 100 MB." }
+                  - { label: Imagen de portada del video, name: poster, widget: image, required: false }
+                  - label: Formato
+                    name: ratio
+                    widget: select
+                    default: landscape
+                    options:
+                      - { label: Horizontal (16:9), value: landscape }
+                      - { label: Vertical (9:16), value: vertical }
+                  - { label: Pie de video, name: caption, widget: string, required: false }
+
+              # --- Audio ---
+              - label: Audio
+                name: audio
+                widget: object
+                summary: "{{fields.heading}}"
+                fields:
+                  - { label: Nombre para enlaces, name: anchor, widget: string, required: false }
+                  - { label: Título, name: heading, widget: string, required: false }
+                  - { label: Archivo de audio, name: file, widget: file, accept: "audio/*" }
+                  - { label: Pie de audio, name: caption, widget: string, required: false }
+
+              # --- Texto libre ---
+              - label: Texto libre
+                name: text
+                widget: object
+                summary: "{{fields.heading}}"
+                fields:
+                  - { label: Nombre para enlaces, name: anchor, widget: string, required: false }
+                  - { label: Título, name: heading, widget: string, required: false }
+                  - { label: Texto, name: body, widget: markdown, hint: "Puedes insertar fotos, enlaces y listas." }
+
+      # ─────────────── AJUSTES GENERALES ───────────────
+      - name: ajustes
+        label: Ajustes generales
+        file: _data/site.yml
+        fields:
+          - { label: Nombre del restaurante, name: name, widget: string }
+          - { label: Descripción para Google, name: description, widget: text }
+          - { label: Logo claro (para fondos oscuros), name: logo_light, widget: image, required: false, hint: "Se usa en el menú de la portada. Mejor un PNG con fondo transparente." }
+          - { label: Logo oscuro (para fondos claros), name: logo_dark, widget: image, required: false, hint: "Se usa en los bloques de texto con imagen." }
+          - { label: Nombre grande de la portada, name: wordmark, widget: string }
+          - label: Tamaño del nombre grande
+            name: wordmark_size
+            widget: select
+            default: large
+            hint: "Los nombres largos caben mejor en Mediano o Pequeño."
+            options:
+              - { label: Grande, value: large }
+              - { label: Mediano, value: medium }
+              - { label: Pequeño, value: small }
+          - label: Tipografía de los títulos
+            name: heading_font
+            widget: select
+            default: DM Serif Display
+            options:
+              - DM Serif Display
+              - Instrument Serif
+              - Playfair Display
+              - Cormorant Garamond
+              - Libre Caslon Text
+              - Young Serif
+          - label: Colores
+            name: colors
+            widget: object
+            fields:
+              - { label: Fondo de la portada, name: forest, widget: color }
+              - { label: Fondo de la página, name: cream, widget: color }
+              - { label: Texto, name: ink, widget: color }
+              - { label: Acento, name: accent, widget: color }
+          - label: Menú, lado izquierdo
+            name: nav_left
+            widget: list
+            required: false
+            summary: "{{fields.label}}"
+            fields:
+              - { label: Texto, name: label, widget: string }
+              - { label: Enlace, name: url, widget: string, hint: "Por ejemplo #pedidos, o una dirección web completa." }
+          - label: Menú, lado derecho
+            name: nav_right
+            widget: list
+            required: false
+            summary: "{{fields.label}}"
+            fields:
+              - { label: Texto, name: label, widget: string }
+              - { label: Enlace, name: url, widget: string }

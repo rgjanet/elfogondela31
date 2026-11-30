@@ -1,0 +1,9 @@
+title: Sazón
+lang: es
+
+# Si el sitio vive en usuario.github.io/nombre-del-repo, pon aquí "/nombre-del-repo".
+# Si usa un dominio propio o es usuario.github.io (repo con ese nombre), déjalo vacío.
+baseurl: ""
+
+exclude:
+  - README.md

@@ -1,0 +1,136 @@
+---
+---
+{%- assign s = site.data.site -%}
+{%- assign h = site.data.home -%}
+{%- assign font = s.heading_font | default: 'DM Serif Display' -%}
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ s.name }}</title>
+<meta name="description" content="{{ s.description }}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family={{ font | replace: ' ', '+' }}&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+<style>
+:root{
+  --forest: {{ s.colors.forest | default: '#2E4A3B' }};
+  --cream: {{ s.colors.cream | default: '#F6EFE4' }};
+  --ink: {{ s.colors.ink | default: '#1D2B22' }};
+  --accent: {{ s.colors.accent | default: '#B2432C' }};
+  --heading: '{{ font }}', Georgia, serif;
+}
+</style>
+</head>
+<body>
+
+<header class="hero {% if h.hero.image != blank %}hero--photo{% else %}hero--placeholder{% endif %}"{% if h.hero.image != blank %} style="background-image: url('{% include src.html url=h.hero.image %}')"{% endif %}>
+  <nav class="nav" aria-label="Principal">
+    <div class="nav__group">
+      {%- for l in s.nav_left %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor -%}
+    </div>
+    {% if s.logo_light != blank %}<a class="nav__logo" href="#" aria-label="{{ s.name }}"><img src="{% include src.html url=s.logo_light %}" alt="{{ s.name }}"></a>{% else %}{% include mark.html %}{% endif %}
+    <div class="nav__group nav__group--end">
+      {%- for l in s.nav_right %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor -%}
+    </div>
+  </nav>
+
+  {% if h.hero.image == blank %}<span class="ph-label">Foto de portada · súbela desde el CMS</span>{% endif %}
+
+  <div class="hero__body">
+    <h1>{{ h.hero.tagline }}</h1>
+    {% if h.hero.button_label != blank %}<a class="btn btn--light" href="{{ h.hero.button_url }}">{{ h.hero.button_label }}</a>{% endif %}
+  </div>
+
+  <p class="hero__wordmark hero__wordmark--{{ s.wordmark_size | default: 'large' }}">{{ s.wordmark }}</p>
+</header>
+
+<main>
+{%- for sec in h.sections %}
+{%- case sec.type %}
+
+{%- when 'image_text' %}
+<section{% if sec.anchor != blank %} id="{{ sec.anchor }}"{% endif %} class="block">
+  <div class="block__inner split{% if sec.image_side == 'left' %} split--reverse{% endif %}">
+    <div class="split__text">
+      {% if sec.heading != blank %}<h2>{{ sec.heading }}</h2>{% endif %}
+      {% if sec.show_mark %}{% if s.logo_dark != blank %}<img class="logo-badge" src="{% include src.html url=s.logo_dark %}" alt="{{ s.name }}" loading="lazy">{% else %}{% include mark.html class="mark--accent" %}{% endif %}{% endif %}
+      {% if sec.text != blank %}<div class="prose">{{ sec.text | markdownify }}</div>{% endif %}
+      {% if sec.button_label != blank %}<a class="btn btn--dark" href="{{ sec.button_url }}">{{ sec.button_label }}</a>{% endif %}
+    </div>
+    <div class="split__media">
+      {% if sec.image != blank %}<img src="{% include src.html url=sec.image %}" alt="{{ sec.image_alt }}" loading="lazy">{% else %}<div class="placeholder"><span>Foto · súbela desde el CMS</span></div>{% endif %}
+    </div>
+  </div>
+</section>
+
+{%- when 'color_band' %}
+<section{% if sec.anchor != blank %} id="{{ sec.anchor }}"{% endif %} class="block block--band{% if sec.dark_text %} block--dark-text{% endif %}"{% if sec.color != blank %} style="background: {{ sec.color }}"{% endif %}>
+  <div class="block__inner split split--top">
+    <div class="band__intro">
+      {% if sec.eyebrow != blank %}<p class="eyebrow">{{ sec.eyebrow }}</p>{% endif %}
+      {% if sec.heading != blank %}<h2>{{ sec.heading }}</h2>{% endif %}
+      {% if sec.text != blank %}<div class="prose">{{ sec.text | markdownify }}</div>{% endif %}
+    </div>
+    <div class="features">
+      {%- for it in sec.items %}
+      <div class="feature">
+        {% include icon.html name=it.icon %}
+        <h3>{{ it.title }}</h3>
+        <p>{{ it.text }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{%- when 'gallery' %}
+<section{% if sec.anchor != blank %} id="{{ sec.anchor }}"{% endif %} class="block">
+  <div class="block__inner">
+    {% if sec.heading != blank %}<div class="block__head"><h2>{{ sec.heading }}</h2></div>{% endif %}
+    <div class="gallery" style="--cols: {{ sec.columns | default: 3 }}">
+      {%- for img in sec.images %}
+      <img src="{% include src.html url=img %}" alt="{{ sec.heading }}" loading="lazy">
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{%- when 'video' %}
+<section{% if sec.anchor != blank %} id="{{ sec.anchor }}"{% endif %} class="block">
+  <div class="block__inner block__inner--narrow">
+    {% if sec.heading != blank %}<div class="block__head"><h2>{{ sec.heading }}</h2></div>{% endif %}
+    <div class="media-frame{% if sec.ratio == 'vertical' %} media-frame--vertical{% endif %}">
+      {%- if sec.file != blank %}
+      <video controls playsinline preload="metadata"{% if sec.poster != blank %} poster="{% include src.html url=sec.poster %}"{% endif %}><source src="{% include src.html url=sec.file %}"></video>
+      {%- elsif sec.url != blank %}
+      {% include embed.html url=sec.url %}
+      {%- endif %}
+    </div>
+    {% if sec.caption != blank %}<p class="media-caption">{{ sec.caption }}</p>{% endif %}
+  </div>
+</section>
+
+{%- when 'audio' %}
+<section{% if sec.anchor != blank %} id="{{ sec.anchor }}"{% endif %} class="block">
+  <div class="block__inner block__inner--narrow">
+    {% if sec.heading != blank %}<div class="block__head"><h2>{{ sec.heading }}</h2></div>{% endif %}
+    {% if sec.file != blank %}<audio class="audio-player" controls preload="metadata" src="{% include src.html url=sec.file %}"></audio>{% endif %}
+    {% if sec.caption != blank %}<p class="media-caption">{{ sec.caption }}</p>{% endif %}
+  </div>
+</section>
+
+{%- when 'text' %}
+<section{% if sec.anchor != blank %} id="{{ sec.anchor }}"{% endif %} class="block">
+  <div class="block__inner block__inner--narrow">
+    {% if sec.heading != blank %}<div class="block__head"><h2>{{ sec.heading }}</h2></div>{% endif %}
+    <div class="prose">{{ sec.body | markdownify }}</div>
+  </div>
+</section>
+
+{%- endcase %}
+{%- endfor %}
+</main>
+
+</body>
+</html>
