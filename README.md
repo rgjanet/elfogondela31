@@ -5,9 +5,9 @@ Sitio estático para GitHub Pages (Jekyll) con Sveltia CMS para editarlo sin toc
 ## Puesta en marcha
 
 1. Crea un repositorio en GitHub y sube todo el contenido de esta carpeta a la rama `main`.
-2. En `admin/config.yml`, cambia `USUARIO/REPOSITORIO` por el repositorio real.
-3. En el repositorio: **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `(root)`**. GitHub compila el sitio con Jekyll, no hace falta configurar nada más.
-4. Si la dirección del sitio es `usuario.github.io/nombre-del-repo`, pon `baseurl: "/nombre-del-repo"` en `_config.yml`. Con dominio propio, déjalo vacío.
+2. `admin/config.yml` ya apunta a `rgjanet/elfogondela31`.
+3. En el repositorio: **Settings → Pages → Build and deployment → Source: GitHub Actions**. El flujo `.github/workflows/pages.yml` compila el sitio con Jekyll y lo publica en cada cambio a `main`, incluidos los que guarda el CMS. Puedes ver el progreso en la pestaña **Actions**.
+4. `_config.yml` ya tiene `baseurl: "/elfogondela31"` para la dirección https://rgjanet.github.io/elfogondela31. Si más adelante usa un dominio propio, deja `baseurl` vacío.
 
 ## Entrar al CMS
 

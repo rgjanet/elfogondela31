@@ -1,9 +1,9 @@
-title: Sazón
+title: El Fogón de la 31
 lang: es
 
-# Si el sitio vive en usuario.github.io/nombre-del-repo, pon aquí "/nombre-del-repo".
-# Si usa un dominio propio o es usuario.github.io (repo con ese nombre), déjalo vacío.
-baseurl: ""
+url: "https://rgjanet.github.io"
+# El sitio vive en rgjanet.github.io/elfogondela31. Si luego usa un dominio propio, deja baseurl vacío.
+baseurl: "/elfogondela31"
 
 exclude:
   - README.md

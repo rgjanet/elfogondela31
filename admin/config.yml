@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: USUARIO/REPOSITORIO # <- cámbialo por el repositorio real, por ejemplo prima/restaurante
+  repo: rgjanet/elfogondela31
 
 media_folder: assets/uploads
 public_folder: /assets/uploads
