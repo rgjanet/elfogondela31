@@ -18,13 +18,18 @@ Sitio estático para GitHub Pages (Jekyll) con Sveltia CMS para editarlo sin toc
 ## Qué se puede editar
 
 - **Página principal:** la portada y la lista de secciones. Las secciones se añaden, borran y reordenan. Tipos: texto con imagen, bloque de color con puntos, galería de fotos, video, audio y texto libre.
-- **Ajustes generales:** nombre, nombre grande de la portada, tipografía, colores y menú.
+- **Blog:** en el CMS, colección **Blog → Nueva entrada** (título, fecha, imagen de portada, resumen y texto con fotos). Cada entrada se publica en `/blog/` y las más recientes pueden mostrarse en la portada con la sección **Últimas entradas del blog**, que no aparece hasta que exista la primera entrada.
+- **Ajustes generales:** nombre, logos, nombre grande de la portada, tipografía, colores, menú, texto del pie de página y **redes sociales** (Instagram, Facebook, WhatsApp, TikTok, YouTube, correo, teléfono u otro enlace). Las redes aparecen en el pie de todas las páginas.
 
 ## Fotos, galerías, video y audio
 
 - **Fotos y galerías:** sube desde la biblioteca de medios o arrastra varias a la vez.
 - **Video:** pega un enlace de YouTube o Vimeo (lo mejor para videos largos), o sube un archivo. GitHub no acepta archivos de más de 100 MB.
 - **Audio:** sube un archivo mp3 o m4a, o pega la URL de un audio alojado en otro sitio.
+
+## Antes de publicar
+
+Las tres redes de `_data/site.yml` son de relleno (`TU_USUARIO`, `TU_PAGINA`, `NUMERO`). Reemplázalas desde el CMS en **Ajustes generales → Redes sociales**.
 
 ## Pedidos
 

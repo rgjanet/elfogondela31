@@ -15,4 +15,15 @@ nav_left:
     url: "#pedidos"
   - label: Catering
     url: "#catering"
+  - label: Blog
+    url: /blog/
 nav_right: []
+blog_title: Blog
+footer_text: ""
+social:
+  - platform: instagram
+    url: https://www.instagram.com/TU_USUARIO
+  - platform: facebook
+    url: https://www.facebook.com/TU_PAGINA
+  - platform: whatsapp
+    url: https://wa.me/1787NUMERO

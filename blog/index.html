@@ -1,0 +1,21 @@
+---
+layout: default
+title: Blog
+permalink: /blog/
+---
+{%- assign s = site.data.site -%}
+{% include site-header.html %}
+<main class="block">
+  <div class="block__inner">
+    <div class="block__head"><h1>{{ s.blog_title | default: 'Blog' }}</h1></div>
+    {% if site.posts.size > 0 %}
+    <div class="cards">
+      {%- for post in site.posts %}
+      {% include post-card.html post=post %}
+      {%- endfor %}
+    </div>
+    {% else %}
+    <p class="media-caption">Pronto habrá entradas nuevas.</p>
+    {% endif %}
+  </div>
+</main>

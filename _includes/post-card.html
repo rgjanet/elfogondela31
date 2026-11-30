@@ -1,0 +1,8 @@
+<article class="card">
+  {% if include.post.image != blank %}<a class="card__media" href="{{ include.post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{% include src.html url=include.post.image %}" alt="" loading="lazy"></a>{% endif %}
+  <div class="card__body">
+    <p class="eyebrow"><time datetime="{{ include.post.date | date_to_xmlschema }}">{% include fecha.html date=include.post.date %}</time></p>
+    <h3><a href="{{ include.post.url | relative_url }}">{{ include.post.title }}</a></h3>
+    <p>{{ include.post.summary | default: include.post.excerpt | strip_html | strip | truncate: 150 }}</p>
+  </div>
+</article>

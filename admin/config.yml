@@ -82,6 +82,18 @@ collections:
                       - { label: Título, name: title, widget: string }
                       - { label: Texto, name: text, widget: text }
 
+              # --- Últimas entradas del blog ---
+              - label: Últimas entradas del blog
+                name: blog_latest
+                widget: object
+                summary: "{{fields.heading}}"
+                hint: "Muestra las entradas más recientes. Si todavía no hay entradas, la sección no aparece."
+                fields:
+                  - { label: Nombre para enlaces, name: anchor, widget: string, required: false }
+                  - { label: Título, name: heading, widget: string, required: false }
+                  - { label: Cuántas entradas mostrar, name: count, widget: number, value_type: int, min: 1, max: 12, default: 3 }
+                  - { label: Texto del botón, name: link_label, widget: string, required: false }
+
               # --- Galería ---
               - label: Galería de fotos
                 name: gallery
@@ -176,6 +188,29 @@ collections:
               - { label: Fondo de la página, name: cream, widget: color }
               - { label: Texto, name: ink, widget: color }
               - { label: Acento, name: accent, widget: color }
+          - { label: Título de la página del blog, name: blog_title, widget: string, required: false }
+          - { label: Texto del pie de página, name: footer_text, widget: markdown, required: false, hint: "Dirección, horario, teléfono. Aparece al final de todas las páginas." }
+          - label: Redes sociales
+            name: social
+            widget: list
+            required: false
+            summary: "{{fields.platform}}"
+            fields:
+              - label: Red
+                name: platform
+                widget: select
+                default: instagram
+                options:
+                  - { label: Instagram, value: instagram }
+                  - { label: Facebook, value: facebook }
+                  - { label: WhatsApp, value: whatsapp }
+                  - { label: TikTok, value: tiktok }
+                  - { label: YouTube, value: youtube }
+                  - { label: Correo electrónico, value: email }
+                  - { label: Teléfono, value: phone }
+                  - { label: Otro enlace, value: link }
+              - { label: Enlace, name: url, widget: string, hint: "Pega el enlace completo. Para correo escribe la dirección y para teléfono el número." }
+              - { label: Texto visible (opcional), name: label, widget: string, required: false }
           - label: Menú, lado izquierdo
             name: nav_left
             widget: list
@@ -192,3 +227,21 @@ collections:
             fields:
               - { label: Texto, name: label, widget: string }
               - { label: Enlace, name: url, widget: string }
+
+  # ─────────────── BLOG ───────────────
+  - name: blog
+    label: Blog
+    label_singular: Entrada
+    folder: _posts
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - { label: Layout, name: layout, widget: hidden, default: post }
+      - { label: Título, name: title, widget: string }
+      - { label: Fecha, name: date, widget: datetime }
+      - { label: Imagen de portada, name: image, widget: image, required: false }
+      - { label: Resumen, name: summary, widget: text, required: false, hint: "Aparece en la lista del blog y en Google." }
+      - { label: Texto, name: body, widget: markdown, hint: "Puedes insertar fotos, enlaces, listas y títulos." }

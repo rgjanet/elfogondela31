@@ -30,3 +30,8 @@ sections:
       - icon: calendar
         title: Recoge en tu fecha
         text: Elige el día de recogido y tu pedido te espera listo.
+  - type: blog_latest
+    anchor: blog
+    heading: Últimas entradas
+    count: 3
+    link_label: Ver todas las entradas

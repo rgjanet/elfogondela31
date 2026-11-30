@@ -1,0 +1,10 @@
+{%- assign s = site.data.site -%}
+<nav class="nav" aria-label="Principal">
+  <div class="nav__group">
+    {%- for l in s.nav_left %}<a href="{% include href.html url=l.url %}">{{ l.label }}</a>{% endfor -%}
+  </div>
+  {% if s.logo_light != blank %}<a class="nav__logo" href="{{ '/' | relative_url }}" aria-label="{{ s.name }}"><img src="{% include src.html url=s.logo_light %}" alt="{{ s.name }}"></a>{% else %}{% include mark.html %}{% endif %}
+  <div class="nav__group nav__group--end">
+    {%- for l in s.nav_right %}<a href="{% include href.html url=l.url %}">{{ l.label }}</a>{% endfor -%}
+  </div>
+</nav>

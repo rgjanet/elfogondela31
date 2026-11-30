@@ -1,0 +1,26 @@
+{%- assign s = site.data.site -%}
+{%- assign font = s.heading_font | default: 'DM Serif Display' -%}
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title and page.url != '/' %}{{ page.title }} · {% endif %}{{ s.name }}</title>
+<meta name="description" content="{{ page.summary | default: s.description | strip_html | escape }}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family={{ font | replace: ' ', '+' }}&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+<style>
+:root{
+  --forest: {{ s.colors.forest | default: '#2E4A3B' }};
+  --cream: {{ s.colors.cream | default: '#F6EFE4' }};
+  --ink: {{ s.colors.ink | default: '#1D2B22' }};
+  --accent: {{ s.colors.accent | default: '#B2432C' }};
+  --heading: '{{ font }}', Georgia, serif;
+}
+</style>
+</head>
+<body>
+{{ content }}
+{% include footer.html %}
+</body>
+</html>

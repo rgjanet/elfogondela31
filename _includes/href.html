@@ -1,0 +1,9 @@
+{%- assign u = include.url | strip -%}
+{%- assign c = u | slice: 0, 1 -%}
+{%- if c == '#' -%}
+{%- if page.url == '/' -%}{{ u }}{%- else -%}{{ '/' | relative_url }}{{ u }}{%- endif -%}
+{%- elsif c == '/' -%}
+{{ u | relative_url }}
+{%- else -%}
+{{ u }}
+{%- endif -%}

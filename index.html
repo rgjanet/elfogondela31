@@ -1,45 +1,17 @@
 ---
+layout: default
 ---
 {%- assign s = site.data.site -%}
 {%- assign h = site.data.home -%}
-{%- assign font = s.heading_font | default: 'DM Serif Display' -%}
-<!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ s.name }}</title>
-<meta name="description" content="{{ s.description }}">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family={{ font | replace: ' ', '+' }}&display=swap">
-<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-<style>
-:root{
-  --forest: {{ s.colors.forest | default: '#2E4A3B' }};
-  --cream: {{ s.colors.cream | default: '#F6EFE4' }};
-  --ink: {{ s.colors.ink | default: '#1D2B22' }};
-  --accent: {{ s.colors.accent | default: '#B2432C' }};
-  --heading: '{{ font }}', Georgia, serif;
-}
-</style>
-</head>
-<body>
 
 <header class="hero {% if h.hero.image != blank %}hero--photo{% else %}hero--placeholder{% endif %}"{% if h.hero.image != blank %} style="background-image: url('{% include src.html url=h.hero.image %}')"{% endif %}>
-  <nav class="nav" aria-label="Principal">
-    <div class="nav__group">
-      {%- for l in s.nav_left %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor -%}
-    </div>
-    {% if s.logo_light != blank %}<a class="nav__logo" href="#" aria-label="{{ s.name }}"><img src="{% include src.html url=s.logo_light %}" alt="{{ s.name }}"></a>{% else %}{% include mark.html %}{% endif %}
-    <div class="nav__group nav__group--end">
-      {%- for l in s.nav_right %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor -%}
-    </div>
-  </nav>
+  {% include nav.html %}
 
   {% if h.hero.image == blank %}<span class="ph-label">Foto de portada · súbela desde el CMS</span>{% endif %}
 
   <div class="hero__body">
     <h1>{{ h.hero.tagline }}</h1>
-    {% if h.hero.button_label != blank %}<a class="btn btn--light" href="{{ h.hero.button_url }}">{{ h.hero.button_label }}</a>{% endif %}
+    {% if h.hero.button_label != blank %}<a class="btn btn--light" href="{% include href.html url=h.hero.button_url %}">{{ h.hero.button_label }}</a>{% endif %}
   </div>
 
   <p class="hero__wordmark hero__wordmark--{{ s.wordmark_size | default: 'large' }}">{{ s.wordmark }}</p>
@@ -55,8 +27,8 @@
     <div class="split__text">
       {% if sec.heading != blank %}<h2>{{ sec.heading }}</h2>{% endif %}
       {% if sec.show_mark %}{% if s.logo_dark != blank %}<img class="logo-badge" src="{% include src.html url=s.logo_dark %}" alt="{{ s.name }}" loading="lazy">{% else %}{% include mark.html class="mark--accent" %}{% endif %}{% endif %}
-      {% if sec.text != blank %}<div class="prose">{{ sec.text | markdownify }}</div>{% endif %}
-      {% if sec.button_label != blank %}<a class="btn btn--dark" href="{{ sec.button_url }}">{{ sec.button_label }}</a>{% endif %}
+      {% if sec.text != blank %}<div class="prose">{% include prose.html md=sec.text %}</div>{% endif %}
+      {% if sec.button_label != blank %}<a class="btn btn--dark" href="{% include href.html url=sec.button_url %}">{{ sec.button_label }}</a>{% endif %}
     </div>
     <div class="split__media">
       {% if sec.image != blank %}<img src="{% include src.html url=sec.image %}" alt="{{ sec.image_alt }}" loading="lazy">{% else %}<div class="placeholder"><span>Foto · súbela desde el CMS</span></div>{% endif %}
@@ -70,7 +42,7 @@
     <div class="band__intro">
       {% if sec.eyebrow != blank %}<p class="eyebrow">{{ sec.eyebrow }}</p>{% endif %}
       {% if sec.heading != blank %}<h2>{{ sec.heading }}</h2>{% endif %}
-      {% if sec.text != blank %}<div class="prose">{{ sec.text | markdownify }}</div>{% endif %}
+      {% if sec.text != blank %}<div class="prose">{% include prose.html md=sec.text %}</div>{% endif %}
     </div>
     <div class="features">
       {%- for it in sec.items %}
@@ -83,6 +55,22 @@
     </div>
   </div>
 </section>
+
+{%- when 'blog_latest' %}
+{%- if site.posts.size > 0 %}
+{%- assign n = sec.count | default: 3 | plus: 0 %}
+<section{% if sec.anchor != blank %} id="{{ sec.anchor }}"{% endif %} class="block">
+  <div class="block__inner">
+    {% if sec.heading != blank %}<div class="block__head"><h2>{{ sec.heading }}</h2></div>{% endif %}
+    <div class="cards">
+      {%- for post in site.posts limit: n %}
+      {% include post-card.html post=post %}
+      {%- endfor %}
+    </div>
+    <p class="block__more"><a class="btn btn--dark" href="{{ '/blog/' | relative_url }}">{{ sec.link_label | default: 'Ver todas las entradas' }}</a></p>
+  </div>
+</section>
+{%- endif %}
 
 {%- when 'gallery' %}
 <section{% if sec.anchor != blank %} id="{{ sec.anchor }}"{% endif %} class="block">
@@ -124,13 +112,10 @@
 <section{% if sec.anchor != blank %} id="{{ sec.anchor }}"{% endif %} class="block">
   <div class="block__inner block__inner--narrow">
     {% if sec.heading != blank %}<div class="block__head"><h2>{{ sec.heading }}</h2></div>{% endif %}
-    <div class="prose">{{ sec.body | markdownify }}</div>
+    <div class="prose">{% include prose.html md=sec.body %}</div>
   </div>
 </section>
 
 {%- endcase %}
 {%- endfor %}
 </main>
-
-</body>
-</html>

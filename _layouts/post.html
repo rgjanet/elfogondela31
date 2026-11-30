@@ -1,0 +1,15 @@
+---
+layout: default
+---
+{% include site-header.html %}
+<main class="block">
+  <article class="block__inner block__inner--narrow post">
+    <header class="post__head">
+      <p class="eyebrow"><time datetime="{{ page.date | date_to_xmlschema }}">{% include fecha.html date=page.date %}</time></p>
+      <h1>{{ page.title }}</h1>
+    </header>
+    {% if page.image != blank %}<img class="post__cover" src="{% include src.html url=page.image %}" alt="">{% endif %}
+    <div class="prose">{% include prose.html html=content %}</div>
+    <p class="post__back"><a href="{{ '/blog/' | relative_url }}">← Volver al blog</a></p>
+  </article>
+</main>

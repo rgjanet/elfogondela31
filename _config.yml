@@ -1,9 +1,14 @@
 title: El Fogón de la 31
 lang: es
+timezone: America/Puerto_Rico
 
 url: "https://rgjanet.github.io"
 # El sitio vive en rgjanet.github.io/elfogondela31. Si luego usa un dominio propio, deja baseurl vacío.
 baseurl: "/elfogondela31"
+
+# Las entradas del blog viven en _posts y se publican aunque su fecha sea de hoy o futura.
+future: true
+permalink: /blog/:year/:month/:title/
 
 exclude:
   - README.md

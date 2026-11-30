@@ -1,0 +1,8 @@
+{%- if include.md -%}
+{%- assign html = include.md | markdownify -%}
+{%- else -%}
+{%- assign html = include.html -%}
+{%- endif -%}
+{%- capture src_base -%}src="{{ '/assets/' | relative_url }}{%- endcapture -%}
+{%- capture href_base -%}href="{{ '/assets/' | relative_url }}{%- endcapture -%}
+{{- html | replace: 'src="/assets/', src_base | replace: 'href="/assets/', href_base -}}
